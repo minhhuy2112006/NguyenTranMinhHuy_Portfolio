@@ -277,7 +277,7 @@
   });
   if ($("q")) { $("q").value = state.q; $("q").addEventListener("input", (e) => { state.q = e.target.value; render(); }); }
 
-  // Toolkit: two rows of tool logos that drift in opposite directions
+  // Toolkit: tool logos (files in images/tools/)
   const TOOLS = [
     [["Python", "python"], ["PostgreSQL", "postgresql"], ["MySQL", "mysql"], ["BigQuery", "bigquery"], ["MongoDB", "mongodb"],
      ["dbt", "dbt"], ["Airflow", "airflow"], ["Apache Spark", "spark"], ["Kafka", "kafka"], ["Jupyter", "jupyter"]],
@@ -285,27 +285,8 @@
      ["Power BI", "powerbi"], ["Docker", "docker"], ["Kubernetes", "kubernetes"], ["Terraform", "terraform"], ["AWS", "aws"],
      ["Google Cloud", "gcp"], ["Azure", "azure"], ["Git", "git"]]
   ];
-  const logoItem = ([name, file], hidden) =>
-    `<li${hidden ? ' aria-hidden="true"' : ""}><img src="images/tools/${file}.svg" alt="" width="30" height="30">${name}</li>`;
-  if ($("logoRows")) $("logoRows").innerHTML = TOOLS.map((row, i) => `
-    <div class="logo-row${i % 2 ? " reverse" : ""}">
-      <ul class="logo-track" aria-label="Tools">${row.map((t) => logoItem(t)).join("")}${row.map((t) => logoItem(t, true)).join("")}</ul>
-    </div>`).join("");
-  // Shown all at once by default; the button sets the rows drifting and back
-  const toolsBtn = $("toolsToggle");
-  function setToolsRunning(on) {
-    $("logoRows").classList.toggle("running", on);
-    toolsBtn.setAttribute("aria-pressed", on);
-    toolsBtn.innerHTML = on ? '<svg aria-hidden="true"><use href="#i-pause"/></svg>Show all'
-                            : '<svg aria-hidden="true"><use href="#i-play"/></svg>Play';
-    if (on) document.querySelectorAll(".logo-track").forEach((tr) =>
-      tr.style.setProperty("--dur", `${(tr.scrollWidth / 2 / 38).toFixed(1)}s`));
-  }
-  if (toolsBtn && !reduceMotion) {
-    toolsBtn.hidden = false;
-    setToolsRunning(false);
-    toolsBtn.addEventListener("click", () => setToolsRunning(!$("logoRows").classList.contains("running")));
-  }
+  if ($("tools")) $("tools").innerHTML = TOOLS.flat().map(([name, file]) =>
+    `<li><img src="images/tools/${file}.svg" alt="" width="28" height="28">${name}</li>`).join("");
 
   // Contact form → delivered to Gmail through FormSubmit (no backend needed)
   const form = $("contactForm"), status = $("formStatus");
@@ -343,12 +324,6 @@
   const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 8);
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
-
-  const stat = $("statProjects");
-  if (stat) {
-    stat.textContent = projects.length;
-    stat.nextElementSibling.textContent = `project${projects.length === 1 ? "" : "s"} in the archive`;
-  }
 
   renderFilters();
   render();

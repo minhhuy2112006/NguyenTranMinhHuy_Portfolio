@@ -152,7 +152,6 @@
     <div class="wrap">
       <div class="section-head" data-reveal>
         <h2>Projects</h2>
-        <p>Selected work, from pipelines and data models to analyses and dashboards.</p>
       </div>
       <div class="toolbar" data-reveal style="--i:1">
         <button class="motion-toggle" type="button" id="motionToggle" aria-pressed="false" hidden></button>
@@ -165,53 +164,22 @@
 
   <section class="section about" id="about">
     <div class="wrap">
-      <div class="section-head" data-reveal>
-        <h2>About me</h2>
-      </div>
-      <div class="bento">
-        <article class="tile tile-intro" data-reveal>
-          <p class="eyebrow">Hi, I'm Huy</p>
-          <p class="intro">An analytics engineer who builds the layer between <em>raw data</em> and <em>decisions</em>.</p>
-          <p class="more-text">I care about the unglamorous parts that make data reliable — clear naming, tested transformations, documented logic — because that is what lets everyone downstream move fast.</p>
+      <div class="about-simple">
+        <img class="about-img" src="images/profile.jpg" alt="Portrait of Nguyễn Trần Minh Huy">
+        <div data-reveal>
+          <h2>About me</h2>
+          <p class="intro">Hi, I'm Huy — an analytics engineer. I build the layer between raw data and decisions.</p>
+          <p class="more-text">I care about the unglamorous parts that make data reliable: clear naming, tested transformations and documented logic, so everyone downstream can move fast.</p>
           <div class="about-actions">
             <a class="btn btn-solid" href="#contact">Get in touch</a>
             <a class="btn btn-ghost" href="resume/My_CV.pdf" target="_blank" rel="noopener"><svg><use href="#i-download"/></svg>Download CV</a>
           </div>
-        </article>
-
-        <figure class="tile tile-photo">
-          <img src="images/profile.jpg" alt="Portrait of Nguyễn Trần Minh Huy">
-          <figcaption>Nguyễn Trần Minh Huy</figcaption>
-        </figure>
-
-        <article class="tile tile-status" data-reveal style="--i:1">
-          <span class="status"><span class="pulse"></span>Available</span>
-          <p class="big">Open to data roles</p>
-          <p class="small">Analytics engineering, data analysis and BI.</p>
-        </article>
-
-        <a class="tile tile-stat" href="projects.html" data-reveal style="--i:2">
-          <span class="num" id="statProjects">–</span>
-          <span class="small">projects in the archive</span>
-          <span class="go">Browse<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
-        </a>
-
-        <article class="tile tile-flow" data-reveal style="--i:3">
-          <p class="eyebrow">How I work</p>
-          <ol class="flow">
-            <li style="--c:var(--ingest)"><span class="ic"><svg aria-hidden="true"><use href="#i-flow"/></svg></span><span class="step">01</span><strong>Build pipelines</strong><span class="t">Bring data in from files, APIs and databases, on schedule.</span></li>
-            <li style="--c:var(--model)"><span class="ic"><svg aria-hidden="true"><use href="#i-table"/></svg></span><span class="step">02</span><strong>Model data</strong><span class="t">Clean, test and shape tables that people can trust.</span></li>
-            <li style="--c:var(--serve)"><span class="ic"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><span class="step">03</span><strong>Share insight</strong><span class="t">Analyses and dashboards that answer real business questions.</span></li>
-          </ol>
-        </article>
+        </div>
       </div>
 
-      <div class="toolkit">
-        <div class="section-head" data-reveal>
-          <h2>Toolkit</h2>
-          <button class="motion-toggle" type="button" id="toolsToggle" aria-pressed="false" aria-controls="logoRows" hidden></button>
-        </div>
-        <div class="logo-rows" id="logoRows" data-reveal style="--i:1"></div>
+      <div class="toolkit" data-reveal>
+        <h2>Toolkit</h2>
+        <ul class="tools" id="tools"></ul>
       </div>
     </div>
   </section>

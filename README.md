@@ -34,6 +34,5 @@ from FormSubmit to that inbox — click **Activate Form** in it, and every later
 
 ## Edit the toolkit
 
-The toolkit comes from the `TOOLS` list in `assets/site.js` (`[name, file]` pairs, two rows).
+The toolkit comes from the `TOOLS` list in `assets/site.js` (`[name, file]` pairs).
 Logos live in `images/tools/` as SVG files; add a new `.svg` there and reference its file name.
-All logos are shown at once; the Play button sets them scrolling.
