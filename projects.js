@@ -37,6 +37,7 @@ window.PROJECTS = [
     highlights: ["What you did", "What you found or delivered"],
     stack: ["SQL", "dbt", "BigQuery"],
     image: "images/your-screenshot.png",        // optional
+    featured: true,                             // optional: pin it to the home page
     links: {
       code: "https://github.com/...",          // optional
       dashboard: "https://...",                 // optional

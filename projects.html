@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" class="js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All projects — Nguyễn Trần Minh Huy</title>
+<meta name="description" content="Every project by Nguyễn Trần Minh Huy, analytics engineer: data pipelines, data modeling, analysis and dashboards. Search by tool or filter by type.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="archive" class="archive-page">
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">Minh Huy</a>
+    <ul>
+      <li><a href="projects.html" aria-current="page">Projects</a></li>
+      <li class="optional"><a href="index.html#about">About</a></li>
+      <li class="optional"><a href="index.html#contact">Contact</a></li>
+      <li><a class="btn btn-solid" href="resume/My_CV.pdf" target="_blank" rel="noopener">CV</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+  <header class="archive-head">
+    <div class="wrap">
+      <a class="back-link" href="index.html"><svg aria-hidden="true"><use href="#i-back"/></svg>Home</a>
+      <h1>All projects</h1>
+      <p>Pipelines, data models, analyses and dashboards. Search by name or tool, or filter by type.</p>
+    </div>
+  </header>
+
+  <section class="section archive" id="projects">
+    <div class="wrap">
+      <div class="toolbar">
+        <label class="search">
+          <svg aria-hidden="true"><use href="#i-search"/></svg>
+          <input type="search" id="q" placeholder="Search by name or tool, e.g. SQL" aria-label="Search projects">
+        </label>
+        <div class="filters" id="filters" role="group" aria-label="Filter by project type"></div>
+        <p class="result-count" id="count" aria-live="polite"></p>
+      </div>
+      <div class="track-viewport" id="viewport"><ul class="project-grid" id="list"></ul></div>
+    </div>
+  </section>
+</main>
+
+<dialog class="modal" id="modal" aria-labelledby="modal-title"></dialog>
+
+<script src="projects.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
