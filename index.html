@@ -223,6 +223,33 @@ p { margin: 0; }
 .empty-state { grid-column: 1 / -1; padding: 48px 0; text-align: center; color: var(--muted); }
 .empty-state button { margin-top: 14px; }
 
+/* Auto-scrolling project strip (4+ projects) */
+.track-viewport.on {
+  width: 100vw; margin-left: calc(50% - 50vw); overflow: hidden; padding: 14px 0 34px 28px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+.project-grid.marquee { display: flex; gap: 0; width: max-content; perspective: none; }
+.marquee .card { flex: none; width: 360px; margin-right: 28px; }
+.marquee .card-body .summary { -webkit-line-clamp: 3; }
+.motion-toggle {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
+  font: 500 0.9rem/1 var(--font-body); color: var(--ink-soft); background: transparent;
+  border: 1px solid var(--line); cursor: pointer;
+}
+.motion-toggle:hover { border-color: var(--ink-soft); }
+.motion-toggle svg { width: 12px; height: 12px; }
+.demo-note { margin: -16px 0 20px; font-size: 0.9rem; color: var(--serve); font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) {
+  .marquee { animation: marquee var(--dur, 50s) linear infinite; }
+  .marquee:hover, .marquee:focus-within, .marquee.paused { animation-play-state: paused; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track-viewport.on { overflow-x: auto; scroll-snap-type: x mandatory; }
+  .marquee .card { scroll-snap-align: start; }
+}
+
 /* Project details dialog */
 .modal {
   width: min(880px, calc(100% - 32px)); max-height: calc(100% - 48px); padding: 0; border: 0;
@@ -416,6 +443,8 @@ p { margin: 0; }
   .lineage svg.h { display: none; }
   .lineage svg.v { display: block; }
   .project-grid { grid-template-columns: 1fr; }
+  .marquee .card { width: 290px; margin-right: 18px; }
+  .track-viewport.on { padding-left: 18px; }
   .modal-body { padding: 22px 20px 24px; }
   .floor { height: 30%; }
   .photo-card { width: min(100%, 270px); }
@@ -443,6 +472,8 @@ p { margin: 0; }
   <symbol id="i-chevron" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="m4 6 4 4 4-4"/></symbol>
   <symbol id="i-search" viewBox="0 0 16 16"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.6"/><path stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="m11 11 3.5 3.5"/></symbol>
   <symbol id="i-plus" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8 3v10M3 8h10"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 12 12"><path fill="currentColor" d="M2 1h3v10H2zM7 1h3v10H7z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 12 12"><path fill="currentColor" d="M2 1l9 5-9 5z"/></symbol>
   <symbol id="i-mail" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M1.5 3.5h13v9h-13zM1.5 4l6.5 5 6.5-5"/></symbol>
 </svg>
 
@@ -594,9 +625,11 @@ p { margin: 0; }
           <input type="search" id="q" placeholder="Search by name or tool, e.g. SQL" aria-label="Search projects">
         </label>
         <div class="filters" id="filters" role="group" aria-label="Filter by project type"></div>
+        <button class="motion-toggle" type="button" id="motionToggle" aria-pressed="false" hidden></button>
         <p class="result-count" id="count" aria-live="polite"></p>
       </div>
-      <ul class="project-grid" id="list"></ul>
+      <p class="demo-note" id="demoNote" hidden>Demo mode: sample cards are added to preview the layout. Remove <code>?demo</code> from the address to see the real list.</p>
+      <div class="track-viewport" id="viewport"><ul class="project-grid" id="list"></ul></div>
     </div>
   </section>
 
@@ -689,6 +722,20 @@ p { margin: 0; }
     writeup:   { label: "Write-up", icon: "i-doc" }
   };
 
+  // Preview with more projects: add ?demo (or ?demo=8) to the address. Sample cards are never shown otherwise.
+  const DEMO = new URLSearchParams(location.search).get("demo");
+  if (DEMO !== null) {
+    const kinds = ["pipeline", "modeling", "bi", "analysis"];
+    const stacks = [["Python", "Airflow", "PostgreSQL"], ["SQL", "dbt", "BigQuery"], ["Power BI", "SQL"], ["Python", "Pandas"]];
+    const extra = Math.max(1, Math.min(12, parseInt(DEMO, 10) || 6) - (window.PROJECTS || []).length);
+    window.PROJECTS = (window.PROJECTS || []).concat(Array.from({ length: extra }, (_, i) => ({
+      title: `Sample project ${i + 1}`,
+      type: kinds[i % 4],
+      summary: "Placeholder card that shows how the project strip looks with more projects. Not a real project.",
+      stack: stacks[i % 4],
+      links: {}
+    })));
+  }
   const projects = (window.PROJECTS || []).map((p, i) => ({ ...p, id: "p" + i, type: TYPES[p.type] ? p.type : "analysis" }));
   const state = { type: "all", q: "" };
   const $ = (id) => document.getElementById(id);
@@ -714,13 +761,16 @@ p { margin: 0; }
       .join("");
   }
 
-  function projectHTML(p, i) {
+  const MARQUEE_MIN = 4;          // from this many projects, the cards scroll past in a loop
+  const PX_PER_SECOND = 42;
+
+  function projectHTML(p, i, opts = {}) {
     const t = TYPES[p.type];
     const cover = p.image
       ? `<div class="cover"><img src="${esc(p.image)}" alt="" loading="lazy">`
       : `<div class="cover generated" aria-hidden="true">${esc(p.title)}`;
     return `
-      <li class="card" data-reveal style="--c:${t.color}; --i:${i % 3}">
+      <li class="card"${opts.marquee ? "" : " data-reveal"}${opts.clone ? ' aria-hidden="true" data-clone' : ""} style="--c:${t.color}; --i:${i % 3}">
         <article class="card-inner tilt" data-tilt="10">
           ${cover}
             <span class="badge"><i></i>${t.label}</span>
@@ -746,6 +796,7 @@ p { margin: 0; }
         </div>
       </li>`;
 
+  let userPaused = false;
   function render() {
     const q = state.q.trim().toLowerCase();
     const shown = projects.filter((p) =>
@@ -753,13 +804,46 @@ p { margin: 0; }
       (!q || [p.title, p.summary, ...(p.stack || [])].join(" ").toLowerCase().includes(q))
     );
     $("count").textContent = `${shown.length} of ${projects.length} project${projects.length === 1 ? "" : "s"}`;
+    const list = $("list"), marquee = shown.length >= MARQUEE_MIN;
+    list.classList.toggle("marquee", marquee);
+    $("viewport").classList.toggle("on", marquee);
+    $("motionToggle").hidden = !marquee || reduceMotion;
     const showPlaceholder = state.type === "all" && !q && projects.length < 3;
-    $("list").innerHTML = shown.length
-      ? shown.map(projectHTML).join("") + (showPlaceholder ? placeholderHTML(shown.length) : "")
-      : `<li class="empty-state">No projects match “${esc(state.q || TYPES[state.type]?.label || "")}”.<br><button class="btn btn-ghost" type="button" id="reset">Show all projects</button></li>`;
-    $("list").querySelectorAll("[data-tilt]").forEach(tilt);
-    $("list").querySelectorAll("[data-reveal]").forEach((el) => reveal.observe(el));
+    if (!shown.length) {
+      list.innerHTML = `<li class="empty-state">No projects match “${esc(state.q || TYPES[state.type]?.label || "")}”.<br><button class="btn btn-ghost" type="button" id="reset">Show all projects</button></li>`;
+    } else if (marquee) {
+      // The set is rendered twice so the strip can loop without a gap.
+      list.innerHTML = shown.map((p, i) => projectHTML(p, i, { marquee: true })).join("") +
+        (reduceMotion ? "" : shown.map((p, i) => projectHTML(p, i, { marquee: true, clone: true })).join(""));
+      list.querySelectorAll("[data-clone] a, [data-clone] button").forEach((el) => el.setAttribute("tabindex", "-1"));
+      requestAnimationFrame(() => list.style.setProperty("--dur", `${(list.scrollWidth / 2 / PX_PER_SECOND).toFixed(1)}s`));
+    } else {
+      list.innerHTML = shown.map((p, i) => projectHTML(p, i)).join("") + (showPlaceholder ? placeholderHTML(shown.length) : "");
+    }
+    setPaused(userPaused);
+    list.querySelectorAll("[data-tilt]").forEach(tilt);
+    list.querySelectorAll("[data-reveal]").forEach((el) => reveal.observe(el));
   }
+
+  function setPaused(paused) {
+    const btn = $("motionToggle");
+    $("list").classList.toggle("paused", paused);
+    btn.setAttribute("aria-pressed", paused);
+    btn.innerHTML = paused ? '<svg aria-hidden="true"><use href="#i-play"/></svg>Play' : '<svg aria-hidden="true"><use href="#i-pause"/></svg>Pause';
+  }
+  $("motionToggle").addEventListener("click", () => { userPaused = !userPaused; setPaused(userPaused); });
+
+  // On touch screens, hold the strip still while it is being touched.
+  let touchTimer;
+  $("list").addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse") return;
+    clearTimeout(touchTimer);
+    $("list").classList.add("paused");
+  });
+  $("list").addEventListener("pointerup", (e) => {
+    if (e.pointerType === "mouse") return;
+    touchTimer = setTimeout(() => setPaused(userPaused), 2500);
+  });
 
   function openProject(id) {
     const p = projects.find((x) => x.id === id);
@@ -970,6 +1054,7 @@ p { margin: 0; }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
+  if (DEMO !== null) $("demoNote").hidden = false;
   renderFilters();
   render();
 </script>

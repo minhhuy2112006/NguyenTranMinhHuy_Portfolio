@@ -10,6 +10,12 @@ Personal portfolio and project archive (analytics engineering).
 
 The page renders, filters and searches the list automatically — no HTML to edit.
 
+With 4 or more projects the cards scroll past in an endless loop (paused on hover, with a Pause button).
+Fewer than 4 are shown as a grid. Change `MARQUEE_MIN` / `PX_PER_SECOND` in `index.html` to tune it.
+
+To preview the layout with more projects, open the page with `?demo` (or `?demo=8`) at the end of the URL.
+Sample cards are only added in that mode.
+
 ## Contact form
 
 Messages from the contact form are sent to `CONTACT_EMAIL` (top of the `<script>` in `index.html`)
