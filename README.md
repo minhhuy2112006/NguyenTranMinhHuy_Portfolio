@@ -10,6 +10,8 @@ Personal portfolio and project archive (analytics engineering).
 
 The page renders, filters and searches the list automatically — no HTML to edit.
 
-## Show an email button
+## Contact form
 
-Set `CONTACT_EMAIL` near the top of the `<script>` in `index.html`.
+Messages from the contact form are sent to `CONTACT_EMAIL` (top of the `<script>` in `index.html`)
+through [FormSubmit](https://formsubmit.co). The first message triggers a one-time activation email
+from FormSubmit to that inbox — click **Activate Form** in it, and every later message is delivered.

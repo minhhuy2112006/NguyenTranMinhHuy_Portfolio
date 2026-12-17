@@ -287,33 +287,115 @@ p { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .tilt, .lineage { transform: none !important; } .lineage .packet { display: none; } }
 
-/* About + toolkit */
-.about-grid { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 56px; align-items: start; }
-.portrait { border-radius: var(--radius-lg); aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
-.about-text h2 { font-size: clamp(2rem, 3.6vw, 2.75rem); font-weight: 800; }
-.about-text p { margin-top: 18px; max-width: 62ch; color: var(--ink-soft); }
+/* About */
+.about { overflow: hidden; }
+.about-top { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 72px; align-items: center; }
 
-.toolkit { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 48px; }
-.stage { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 24px; border-top: 4px solid var(--c); }
-.stage h3 { font-size: 1.2rem; font-weight: 700; color: var(--ink); }
-.stage p { font-size: 0.9rem; color: var(--muted); margin-top: 4px; }
-.stage ul { list-style: none; margin: 16px 0 0; padding: 0; font-size: 0.95rem; }
-.stage li { padding: 7px 0; border-top: 1px solid var(--line-soft); }
-.platform { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; color: var(--muted); font-size: 0.95rem; }
-.platform strong { color: var(--ink); font-weight: 600; margin-right: 6px; }
-.platform span { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-soft); font-size: 0.875rem; }
+.photo-stage { perspective: 1200px; display: grid; place-items: center; padding: 28px 28px 40px; }
+.photo-card { position: relative; width: min(100%, 340px); aspect-ratio: 4 / 5; border-radius: 26px; }
+.photo-card .plate { position: absolute; inset: 0; border-radius: inherit; }
+.photo-card .plate.p1 { background: var(--model); transform: translate3d(22px, 22px, -60px) rotate(4deg); opacity: .9; }
+.photo-card .plate.p2 { background: var(--analyze); transform: translate3d(-18px, 30px, -110px) rotate(-6deg); opacity: .55; }
+.photo-card .plate.grid {
+  transform: translate3d(-34px, -30px, -150px);
+  background-image: radial-gradient(var(--ink-soft) 1.4px, transparent 1.5px); background-size: 16px 16px; opacity: .25;
+}
+.photo-card img { position: relative; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; box-shadow: 0 30px 60px -30px rgba(23, 32, 51, .55); transform: translateZ(0); }
+.photo-card .chip {
+  position: absolute; display: inline-flex; align-items: center; gap: 9px; white-space: nowrap;
+  padding: 10px 16px; border-radius: 999px; background: #fff; color: var(--ink);
+  font: 600 0.9rem/1 var(--font-body); box-shadow: 0 14px 30px -12px rgba(23, 32, 51, .35);
+}
+.photo-card .chip.c1 { left: -26px; bottom: 34px; transform: translateZ(70px); }
+.photo-card .chip.c2 { right: -22px; top: 30px; transform: translateZ(50px); font-family: var(--font-mono); font-weight: 500; font-size: 0.82rem; }
+.chip .pulse { position: relative; width: 9px; height: 9px; border-radius: 50%; background: #1f9d55; }
+.chip .pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #1f9d55; }
+
+.about-copy h2 { font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1; }
+.about-copy .intro { margin-top: 22px; font-size: 1.2rem; line-height: 1.55; color: var(--ink); max-width: 40ch; }
+.about-copy .more-text { margin-top: 14px; color: var(--muted); max-width: 56ch; }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 32px 0 0; border-top: 1px solid var(--line); }
+.facts div { padding: 18px 18px 0 0; }
+.facts div + div { padding-left: 18px; border-left: 1px solid var(--line); }
+.facts dt { font-size: 0.85rem; color: var(--muted); }
+.facts dd { margin: 4px 0 0; font-weight: 600; line-height: 1.35; }
+
+.skills { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; margin-top: 112px; }
+.skills h3 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; }
+.skills .hint { color: var(--muted); margin-top: 8px; max-width: 44ch; }
+.stage-list { list-style: none; margin: 28px 0 0; padding: 0; }
+.stage-row {
+  display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 4px 16px; align-items: baseline;
+  padding: 16px 18px; border-radius: 14px; cursor: default; outline: none;
+  transition: background-color .25s, transform .25s cubic-bezier(.2, .8, .2, 1);
+}
+.stage-row i { width: 12px; height: 12px; border-radius: 4px; background: var(--c); transform: translateY(1px); }
+.stage-row strong { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; }
+.stage-row span { grid-column: 2; color: var(--muted); font-size: 0.95rem; }
+.stage-row:hover, .stage-row:focus-visible, .stage-row.on { background: color-mix(in srgb, var(--c) 9%, white); transform: translateX(6px); }
+.stage-row:focus-visible { box-shadow: inset 0 0 0 2px var(--c); }
+
+.sphere { position: relative; width: min(100%, 500px); aspect-ratio: 1; margin: 0 auto; touch-action: pan-y; }
+.sphere::before { content: ""; position: absolute; inset: 12%; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, color-mix(in srgb, var(--model) 8%, var(--paper)) 70%); box-shadow: inset 0 -20px 60px rgba(23, 32, 51, .06); }
+.tag {
+  position: absolute; left: 50%; top: 50%; white-space: nowrap; will-change: transform, opacity;
+  padding: 7px 13px; border-radius: 999px; background: #fff; border: 1.5px solid color-mix(in srgb, var(--c) 45%, white);
+  color: color-mix(in srgb, var(--c) 82%, black); font: 600 0.92rem/1 var(--font-body);
+  box-shadow: 0 6px 16px -8px rgba(23, 32, 51, .35); transition: background-color .25s, color .25s, filter .25s;
+}
+.tag.hl { background: var(--c); color: #fff; border-color: var(--c); }
+.tag.dim { filter: grayscale(1); }
+.sphere.focus .tag.dim { opacity: .18 !important; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .chip .pulse::after { animation: pulse 1.8s ease-out infinite; }
+  @keyframes pulse { to { transform: scale(2.6); opacity: 0; } }
+}
 
 /* Contact */
-.contact { background: var(--ink); color: #fff; }
-.contact .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: end; }
-.contact h2 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); font-weight: 800; }
-.contact p { margin-top: 16px; color: #c3cad7; max-width: 48ch; }
-.contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.contact { background: var(--ink); color: #fff; position: relative; overflow: hidden; }
+.contact::before { content: ""; position: absolute; width: 620px; height: 620px; right: -160px; top: -220px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(17, 128, 111, .35), transparent 65%); pointer-events: none; }
+.contact .wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+.contact h2 { font-size: clamp(2.4rem, 4.6vw, 3.6rem); font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; }
+.contact .lead { margin-top: 18px; color: #c3cad7; max-width: 44ch; font-size: 1.1rem; }
+.mail-card {
+  display: flex; align-items: center; gap: 16px; margin-top: 32px; padding: 18px 20px; max-width: 460px;
+  border-radius: 16px; background: #1f2a42; border: 1px solid #33405c; text-decoration: none; color: #fff;
+  transition: border-color .2s, transform .25s cubic-bezier(.2, .8, .2, 1);
+}
+.mail-card:hover { border-color: #6b7a99; transform: translateY(-3px); }
+.mail-card .ico { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; background: #fff; flex: none; }
+.mail-card .ico svg { width: 26px; height: 26px; }
+.mail-card small { display: block; color: #9aa5ba; font-size: 0.85rem; }
+.mail-card b { font-weight: 600; font-size: 1.02rem; overflow-wrap: anywhere; }
+.mail-card .go { margin-left: auto; color: #9aa5ba; font-size: 0.9rem; white-space: nowrap; }
+.contact-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .contact .btn { border-color: #4a5570; color: #fff; }
 .contact .btn:hover { background: #24304a; }
-.contact .btn-solid { background: #fff; color: var(--ink); border-color: #fff; }
-.contact .btn-solid:hover { background: #e6eaf1; }
 .contact :focus-visible { outline-color: #fff; }
+
+.contact-form { background: #fff; color: var(--ink); border-radius: 22px; padding: 30px; box-shadow: 0 40px 80px -40px rgba(0, 0, 0, .6); }
+.contact-form h3 { font-size: 1.4rem; font-weight: 700; }
+.contact-form > p { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+.field { display: block; margin-top: 18px; }
+.field span { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
+.field input, .field textarea {
+  width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper);
+  font: 400 1rem var(--font-body); color: var(--ink); transition: border-color .2s, background-color .2s, box-shadow .2s;
+}
+.field textarea { min-height: 130px; resize: vertical; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--model); background: #fff; box-shadow: 0 0 0 4px color-mix(in srgb, var(--model) 18%, transparent); }
+.contact-form .actions { display: flex; align-items: center; gap: 14px; margin-top: 22px; flex-wrap: wrap; }
+.contact-form button[type="submit"] { border: 0; }
+.contact-form button[disabled] { opacity: .6; cursor: progress; }
+.form-status { font-size: 0.92rem; color: var(--muted); }
+.form-status.ok { color: #1f7a4a; font-weight: 600; }
+.form-status.err { color: #b42318; }
+.form-status a { color: inherit; }
+.hp { position: absolute; left: -9999px; }
+
 footer { background: var(--ink); color: #8f99ad; font-size: 0.875rem; padding: 0 0 32px; }
 footer .wrap { border-top: 1px solid #2c3750; padding-top: 24px; }
 
@@ -322,9 +404,10 @@ footer .wrap { border-top: 1px solid #2c3750; padding-top: 24px; }
   .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
   .lineage { --hx: 0deg !important; --hy: 0deg !important; }
-  .toolkit { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .about-grid { grid-template-columns: 220px minmax(0, 1fr); gap: 40px; }
-  .contact .wrap { grid-template-columns: 1fr; }
+  .about-top, .skills { grid-template-columns: 1fr; gap: 40px; }
+  .skills { margin-top: 80px; }
+  .skills .sphere { order: -1; max-width: 420px; }
+  .contact .wrap { grid-template-columns: 1fr; gap: 40px; }
 }
 @media (max-width: 640px) {
   body { font-size: 1rem; }
@@ -337,10 +420,17 @@ footer .wrap { border-top: 1px solid #2c3750; padding-top: 24px; }
   .project-grid { grid-template-columns: 1fr; }
   .modal-body { padding: 22px 20px 24px; }
   .floor { height: 30%; }
-  .toolkit { grid-template-columns: 1fr; }
-  .about-grid { grid-template-columns: 1fr; }
-  .portrait { max-width: 240px; }
+  .photo-card { width: min(100%, 270px); }
+  .photo-card .chip.c1 { left: -12px; }
+  .photo-card .chip.c2 { right: -10px; }
+  .facts { grid-template-columns: 1fr; }
+  .facts div, .facts div + div { padding: 14px 0; border-left: 0; border-bottom: 1px solid var(--line-soft); }
+  .tag { font-size: 0.8rem; padding: 6px 10px; }
   .result-count { margin-left: 0; width: 100%; }
+  .contact-form { padding: 22px; }
+  .mail-card .go { display: none; }
+  .mail-card { padding: 16px; gap: 12px; }
+  .mail-card b { font-size: 0.95rem; }
 }
 </style>
 </head>
@@ -512,53 +602,71 @@ footer .wrap { border-top: 1px solid #2c3750; padding-top: 24px; }
     </div>
   </section>
 
-  <section class="section" id="about">
+  <section class="section about" id="about">
     <div class="wrap">
-      <div class="about-grid" data-reveal>
-        <img class="portrait" src="images/profile.jpg" alt="Portrait of Nguyễn Trần Minh Huy">
-        <div class="about-text">
-          <h2>About</h2>
-          <p>I work in the space between data engineering and analysis. I bring raw data in, clean and test it, model it into tables that people can trust, and turn those tables into analyses and dashboards that answer real business questions.</p>
-          <p>I care about the boring parts that make data reliable — clear naming, tested transformations, documented logic — because that is what lets everyone downstream move fast.</p>
+      <div class="about-top">
+        <div class="photo-stage" data-reveal>
+          <div class="photo-card tilt" data-tilt="14">
+            <span class="plate grid"></span>
+            <span class="plate p2"></span>
+            <span class="plate p1"></span>
+            <img src="images/profile.jpg" alt="Portrait of Nguyễn Trần Minh Huy">
+            <span class="chip c1"><span class="pulse"></span>Open to data roles</span>
+            <span class="chip c2">select * from huy;</span>
+          </div>
+        </div>
+        <div class="about-copy" data-reveal style="--i:1">
+          <h2>About me</h2>
+          <p class="intro">I build the layer between raw data and decisions: pipelines that bring data in, models people can trust, and dashboards that answer real questions.</p>
+          <p class="more-text">I care about the unglamorous parts that make data reliable — clear naming, tested transformations, documented logic — because that is what lets everyone downstream move fast.</p>
+          <dl class="facts">
+            <div><dt>Focus</dt><dd>Analytics engineering</dd></div>
+            <div><dt>Daily tools</dt><dd>SQL, Python, Tableau</dd></div>
+            <div><dt>Looking for</dt><dd>Analytics &amp; data roles</dd></div>
+          </dl>
         </div>
       </div>
 
-      <div class="toolkit">
-        <div class="stage tilt" data-tilt="8" data-reveal style="--c:var(--ingest); --i:0"><span class="glare"></span>
-          <h3>Ingest</h3><p>Getting data in, on schedule</p>
-          <ul><li>Python</li><li>PySpark</li><li>Apache Airflow</li><li>Kafka</li></ul>
+      <div class="skills">
+        <div data-reveal>
+          <h3>Toolkit</h3>
+          <p class="hint">The tools I use at each stage of the data flow. Point at a stage to light up its tools.</p>
+          <ul class="stage-list" id="stageList"></ul>
         </div>
-        <div class="stage tilt" data-tilt="8" data-reveal style="--c:var(--model); --i:1"><span class="glare"></span>
-          <h3>Model</h3><p>Clean, test and shape tables</p>
-          <ul><li>SQL</li><li>PostgreSQL, MySQL</li><li>BigQuery</li><li>Data modeling &amp; warehousing</li></ul>
-        </div>
-        <div class="stage tilt" data-tilt="8" data-reveal style="--c:var(--analyze); --i:2"><span class="glare"></span>
-          <h3>Analyze</h3><p>Answer questions with evidence</p>
-          <ul><li>Pandas, NumPy</li><li>Matplotlib, Seaborn</li><li>Hypothesis &amp; A/B testing</li><li>Regression, scikit-learn</li></ul>
-        </div>
-        <div class="stage tilt" data-tilt="8" data-reveal style="--c:var(--serve); --i:3"><span class="glare"></span>
-          <h3>Serve</h3><p>Put insight in front of people</p>
-          <ul><li>Tableau</li><li>Power BI</li><li>Dashboard design</li><li>Business reporting</li></ul>
-        </div>
-      </div>
-      <div class="platform" data-reveal>
-        <strong>Platform</strong>
-        <span>AWS</span><span>GCP</span><span>Azure</span><span>Docker</span><span>Kubernetes</span><span>Terraform</span><span>Git</span><span>CI/CD</span><span>MongoDB</span>
+        <div class="sphere" id="sphere" data-reveal style="--i:1" aria-hidden="true"></div>
       </div>
     </div>
   </section>
 
   <section class="section contact" id="contact">
-    <div class="wrap" data-reveal>
-      <div>
+    <div class="wrap">
+      <div data-reveal>
         <h2>Let's work with data together</h2>
-        <p>I'm open to analytics engineering and data roles. Email me at <a href="mailto:nguyenhuy2006nt@gmail.com">nguyenhuy2006nt@gmail.com</a> or message me on LinkedIn.</p>
+        <p class="lead">I'm open to analytics engineering and data roles. Send me a message here, or write to me directly in Gmail.</p>
+        <a class="mail-card" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nguyenhuy2006nt@gmail.com&amp;su=Hello%20Huy" target="_blank" rel="noopener">
+          <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M2 6.5v11A1.5 1.5 0 0 0 3.5 19H6V9.8l-4-3.3Z"/><path fill="#34A853" d="M18 19h2.5a1.5 1.5 0 0 0 1.5-1.5v-11l-4 3.3V19Z"/><path fill="#FBBC04" d="M18 5.2v4.6l4-3.3V5.6c0-1.4-1.6-2.2-2.7-1.4L18 5.2Z"/><path fill="#EA4335" d="M6 9.8V5.2l6 4.6 6-4.6v4.6l-6 4.6-6-4.6Z"/><path fill="#C5221F" d="M2 5.6v.9l4 3.3V5.2L4.7 4.2C3.6 3.4 2 4.2 2 5.6Z"/></svg></span>
+          <span><small>Write to me in Gmail</small><b>nguyenhuy2006nt@gmail.com</b></span>
+          <span class="go">Open Gmail</span>
+        </a>
+        <div class="contact-links">
+          <a class="btn" href="https://www.linkedin.com/in/huy-nguy%E1%BB%85n-tr%E1%BA%A7n-minh-4b9764342/" target="_blank" rel="noopener"><svg><use href="#i-linkedin"/></svg>LinkedIn</a>
+          <a class="btn" href="https://github.com/minhhuy2112006" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>GitHub</a>
+          <a class="btn" href="resume/My_CV.pdf" target="_blank" rel="noopener"><svg><use href="#i-download"/></svg>CV</a>
+        </div>
       </div>
-      <div class="contact-links" id="contactLinks">
-        <a class="btn btn-solid" href="https://www.linkedin.com/in/huy-nguy%E1%BB%85n-tr%E1%BA%A7n-minh-4b9764342/" target="_blank" rel="noopener"><svg><use href="#i-linkedin"/></svg>Message on LinkedIn</a>
-        <a class="btn" href="https://github.com/minhhuy2112006" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg>GitHub</a>
-        <a class="btn" href="resume/My_CV.pdf" target="_blank" rel="noopener"><svg><use href="#i-download"/></svg>CV</a>
-      </div>
+
+      <form class="contact-form" id="contactForm" data-reveal style="--i:1" novalidate>
+        <h3>Send a message</h3>
+        <p>It goes straight to my Gmail inbox. I usually reply within a couple of days.</p>
+        <label class="field"><span>Your name</span><input name="name" autocomplete="name" required></label>
+        <label class="field"><span>Your email</span><input name="email" type="email" autocomplete="email" required></label>
+        <label class="field"><span>Message</span><textarea name="message" required></textarea></label>
+        <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="actions">
+          <button class="btn btn-solid" type="submit"><svg><use href="#i-mail"/></svg>Send message</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </div>
+      </form>
     </div>
   </section>
 </main>
@@ -571,7 +679,7 @@ footer .wrap { border-top: 1px solid #2c3750; padding-top: 24px; }
 
 <script src="projects.js"></script>
 <script>
-  // Optional: put your public email here to show an "Email me" button in Contact.
+  // Messages from the contact form are delivered to this address.
   const CONTACT_EMAIL = "nguyenhuy2006nt@gmail.com";
 
   const TYPES = {
@@ -758,10 +866,109 @@ footer .wrap { border-top: 1px solid #2c3750; padding-top: 24px; }
   });
   $("q").addEventListener("input", (e) => { state.q = e.target.value; render(); });
 
-  if (CONTACT_EMAIL) {
-    $("contactLinks").insertAdjacentHTML("beforeend",
-      `<a class="btn" href="mailto:${esc(CONTACT_EMAIL)}"><svg><use href="#i-mail"/></svg>Email me</a>`);
+  // Toolkit: stage list + rotating 3D tag sphere
+  const STAGES = [
+    { key: "ingest",   name: "Ingest",   desc: "Getting data in, on schedule",     color: "var(--ingest)",  tools: ["Python", "PySpark", "Apache Airflow", "Kafka"] },
+    { key: "model",    name: "Model",    desc: "Clean, test and shape tables",     color: "var(--model)",   tools: ["SQL", "PostgreSQL", "MySQL", "BigQuery", "MongoDB", "Data modeling"] },
+    { key: "analyze",  name: "Analyze",  desc: "Answer questions with evidence",   color: "var(--analyze)", tools: ["Pandas", "NumPy", "Matplotlib", "Seaborn", "A/B testing", "Regression", "scikit-learn"] },
+    { key: "serve",    name: "Serve",    desc: "Put insight in front of people",   color: "var(--serve)",   tools: ["Tableau", "Power BI", "Dashboard design", "Reporting"] },
+    { key: "platform", name: "Platform", desc: "Where it all runs",                color: "var(--ink-soft)", tools: ["AWS", "GCP", "Azure", "Docker", "Kubernetes", "Terraform", "Git", "CI/CD"] }
+  ];
+  $("stageList").innerHTML = STAGES.map((st) => `
+    <li class="stage-row" tabindex="0" data-stage="${st.key}" style="--c:${st.color}">
+      <i></i><strong>${st.name}</strong><span>${st.tools.join(", ")}</span>
+    </li>`).join("");
+
+  const sphere = $("sphere");
+  const tags = STAGES.flatMap((st) => st.tools.map((t) => {
+    const el = document.createElement("span");
+    el.className = "tag"; el.textContent = t; el.dataset.stage = st.key; el.style.setProperty("--c", st.color);
+    sphere.appendChild(el);
+    return { el };
+  }));
+  const n = tags.length;
+  tags.forEach((t, i) => {               // spread evenly on a sphere (Fibonacci lattice)
+    const phi = Math.acos(1 - (2 * (i + 0.5)) / n), theta = Math.PI * (1 + Math.sqrt(5)) * (i + 0.5);
+    t.x = Math.cos(theta) * Math.sin(phi); t.y = Math.sin(theta) * Math.sin(phi); t.z = Math.cos(phi);
+  });
+  let ax = 0.25, ay = 0.45, vx = 0.0016, vy = 0.0034, tvx = vx, tvy = vy, running = false, raf = 0;
+  function draw() {
+    const R = sphere.clientWidth * (sphere.clientWidth < 440 ? 0.33 : 0.4);
+    const cx = Math.cos(ax), sx = Math.sin(ax), cy = Math.cos(ay), sy = Math.sin(ay);
+    for (const t of tags) {
+      const x1 = t.x * cy + t.z * sy, z1 = -t.x * sy + t.z * cy;
+      const y2 = t.y * cx - z1 * sx, z2 = t.y * sx + z1 * cx;
+      const k = (z2 + 2.2) / 3.2;                           // 0.375 (back) … 1 (front)
+      t.el.style.transform = `translate(-50%, -50%) translate3d(${(x1 * R).toFixed(1)}px, ${(y2 * R).toFixed(1)}px, 0) scale(${(0.55 + 0.5 * k).toFixed(3)})`;
+      t.el.style.opacity = (0.25 + 0.75 * k).toFixed(2);
+      t.el.style.zIndex = Math.round(k * 100);
+    }
   }
+  function loop() {
+    vx += (tvx - vx) * 0.05; vy += (tvy - vy) * 0.05;
+    ax += vx; ay += vy; draw();
+    raf = running ? requestAnimationFrame(loop) : 0;
+  }
+  draw();
+  if (!reduceMotion) {
+    new IntersectionObserver(([en]) => {
+      running = en.isIntersecting;
+      if (running && !raf) raf = requestAnimationFrame(loop);
+    }).observe(sphere);
+    sphere.addEventListener("pointermove", (e) => {
+      const r = sphere.getBoundingClientRect();
+      tvy = ((e.clientX - r.left) / r.width - 0.5) * 0.03;
+      tvx = -((e.clientY - r.top) / r.height - 0.5) * 0.03;
+    });
+    sphere.addEventListener("pointerleave", () => { tvx = 0.0016; tvy = 0.0034; });
+  }
+  function focusStage(key) {
+    sphere.classList.toggle("focus", !!key);
+    tags.forEach((t) => {
+      t.el.classList.toggle("hl", t.el.dataset.stage === key);
+      t.el.classList.toggle("dim", !!key && t.el.dataset.stage !== key);
+    });
+    document.querySelectorAll(".stage-row").forEach((r) => r.classList.toggle("on", r.dataset.stage === key));
+  }
+  document.querySelectorAll(".stage-row").forEach((row) => {
+    row.addEventListener("pointerenter", () => focusStage(row.dataset.stage));
+    row.addEventListener("focus", () => focusStage(row.dataset.stage));
+    row.addEventListener("click", () => focusStage(row.dataset.stage));
+    row.addEventListener("pointerleave", () => focusStage(null));
+    row.addEventListener("blur", () => focusStage(null));
+  });
+
+  // Contact form → delivered to Gmail through FormSubmit (no backend needed)
+  const form = $("contactForm"), status = $("formStatus");
+  const setStatus = (text, cls = "") => { status.className = "form-status " + cls; status.innerHTML = text; };
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    if (!data.name.trim() || !data.message.trim() || !/^\S+@\S+\.\S+$/.test(data.email)) {
+      setStatus("Add your name, a valid email and a message, then send again.", "err");
+      form.querySelector(":invalid, [name=name]")?.focus();
+      return;
+    }
+    const btn = form.querySelector("button[type=submit]");
+    btn.disabled = true; setStatus("Sending…");
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${CONTACT_EMAIL}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ ...data, _subject: `Portfolio message from ${data.name}`, _replyto: data.email, _template: "table", _captcha: "false" })
+      });
+      const out = await res.json().catch(() => ({}));
+      if (!res.ok || out.success === "false" || out.success === false) throw new Error(out.message || res.status);
+      form.reset();
+      setStatus("Message sent. Thanks — I'll reply to your email soon.", "ok");
+    } catch (err) {
+      const href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Portfolio message from " + data.name)}&body=${encodeURIComponent(data.message)}`;
+      setStatus(`Couldn't send the message. <a href="${href}">Email me directly</a> instead.`, "err");
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
 
   const nav = $("nav");
   const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 8);
