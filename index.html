@@ -150,13 +150,13 @@
 
   <section class="section archive" id="projects">
     <div class="wrap">
-      <div class="section-head" data-reveal>
+      <div class="section-head home-head" data-reveal>
         <h2>Projects</h2>
-      </div>
-      <div class="toolbar" data-reveal style="--i:1">
-        <button class="motion-toggle" type="button" id="motionToggle" aria-pressed="false" hidden></button>
-        <p class="result-count" id="count" aria-live="polite"></p>
-        <a class="all-link" href="projects.html">View all projects<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <div class="head-tools">
+          <button class="motion-toggle" type="button" id="motionToggle" aria-pressed="false" hidden></button>
+          <p class="result-count" id="count" aria-live="polite"></p>
+          <a class="all-link" href="projects.html">View all projects<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
       </div>
       <div class="track-viewport" id="viewport"><ul class="project-grid" id="list"></ul></div>
     </div>
@@ -164,12 +164,19 @@
 
   <section class="section about" id="about">
     <div class="wrap">
-      <div class="about-simple">
-        <img class="about-img" src="images/profile.jpg" alt="Portrait of Nguyễn Trần Minh Huy">
-        <div data-reveal>
-          <h2>About me</h2>
-          <p class="intro">Hi, I'm Huy — an analytics engineer. I build the layer between raw data and decisions.</p>
-          <p class="more-text">I care about the unglamorous parts that make data reliable: clear naming, tested transformations and documented logic, so everyone downstream can move fast.</p>
+      <div class="about-wrap">
+        <figure class="about-figure">
+          <img src="images/profile.jpg" alt="Portrait of Nguyễn Trần Minh Huy">
+        </figure>
+        <div class="about-text" data-reveal>
+          <p class="eyebrow">About me</p>
+          <h2>Turning raw data into decisions people can trust.</h2>
+          <p class="more-text">Hi, I'm Huy. I build the layer between raw data and the people who use it: pipelines that bring data in, models that clean and test it, and dashboards that answer real business questions.</p>
+          <dl class="facts">
+            <div><dt>Role</dt><dd>Analytics Engineer</dd></div>
+            <div><dt>Focus</dt><dd>Pipelines, data models, dashboards</dd></div>
+            <div><dt>Status</dt><dd><span class="dot"></span>Open to data roles</dd></div>
+          </dl>
           <div class="about-actions">
             <a class="btn btn-solid" href="#contact">Get in touch</a>
             <a class="btn btn-ghost" href="resume/My_CV.pdf" target="_blank" rel="noopener"><svg><use href="#i-download"/></svg>Download CV</a>
