@@ -396,8 +396,6 @@ p { margin: 0; }
 .form-status a { color: inherit; }
 .hp { position: absolute; left: -9999px; }
 
-footer { background: var(--ink); color: #8f99ad; font-size: 0.875rem; padding: 0 0 32px; }
-footer .wrap { border-top: 1px solid #2c3750; padding-top: 24px; }
 
 /* Responsive */
 @media (max-width: 960px) {
@@ -673,9 +671,6 @@ footer .wrap { border-top: 1px solid #2c3750; padding-top: 24px; }
 
 <dialog class="modal" id="modal" aria-labelledby="modal-title"></dialog>
 
-<footer>
-  <div class="wrap">© <span id="year">2026</span> Nguyễn Trần Minh Huy</div>
-</footer>
 
 <script src="projects.js"></script>
 <script>
@@ -974,7 +969,6 @@ footer .wrap { border-top: 1px solid #2c3750; padding-top: 24px; }
   const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 8);
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
-  $("year").textContent = new Date().getFullYear();
 
   renderFilters();
   render();
