@@ -314,69 +314,58 @@ p { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .tilt, .lineage { transform: none !important; } .lineage .packet { display: none; } }
 
 /* About */
-.about { overflow: hidden; }
-.about-top { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 72px; align-items: center; }
-
-.photo-stage { perspective: 1200px; display: grid; place-items: center; padding: 28px 28px 40px; }
-.photo-card { position: relative; width: min(100%, 340px); aspect-ratio: 4 / 5; border-radius: 26px; }
-.photo-card .plate { position: absolute; inset: 0; border-radius: inherit; }
-.photo-card .plate.p1 { background: var(--model); transform: translate3d(22px, 22px, -60px) rotate(4deg); opacity: .9; }
-.photo-card .plate.p2 { background: var(--analyze); transform: translate3d(-18px, 30px, -110px) rotate(-6deg); opacity: .55; }
-.photo-card .plate.grid {
-  transform: translate3d(-34px, -30px, -150px);
-  background-image: radial-gradient(var(--ink-soft) 1.4px, transparent 1.5px); background-size: 16px 16px; opacity: .25;
+.about-card {
+  display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 28px; overflow: hidden;
+  box-shadow: 0 1px 2px rgba(23, 32, 51, .04), 0 30px 60px -40px rgba(23, 32, 51, .35);
 }
-.photo-card img { position: relative; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; box-shadow: 0 30px 60px -30px rgba(23, 32, 51, .55); transform: translateZ(0); }
-.photo-card .chip {
-  position: absolute; display: inline-flex; align-items: center; gap: 9px; white-space: nowrap;
-  padding: 10px 16px; border-radius: 999px; background: #fff; color: var(--ink);
-  font: 600 0.9rem/1 var(--font-body); box-shadow: 0 14px 30px -12px rgba(23, 32, 51, .35);
+.about-photo { position: relative; min-height: 100%; background: var(--paper); }
+.about-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.about-photo .status {
+  position: absolute; left: 20px; bottom: 20px; display: inline-flex; align-items: center; gap: 9px;
+  padding: 10px 16px; border-radius: 999px; background: rgba(255, 255, 255, .92); backdrop-filter: blur(8px);
+  font: 600 0.9rem/1 var(--font-body); color: var(--ink); box-shadow: 0 10px 24px -12px rgba(23, 32, 51, .45);
 }
-.photo-card .chip.c1 { left: -26px; bottom: 34px; transform: translateZ(70px); }
-.photo-card .chip.c2 { right: -22px; top: 30px; transform: translateZ(50px); font-family: var(--font-mono); font-weight: 500; font-size: 0.82rem; }
-.chip .pulse { position: relative; width: 9px; height: 9px; border-radius: 50%; background: #1f9d55; }
-.chip .pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #1f9d55; }
+.status .pulse { position: relative; width: 9px; height: 9px; border-radius: 50%; background: #1f9d55; }
+.status .pulse::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #1f9d55; }
+.about-body { padding: 56px 56px 52px; }
+.about-body h2 { font-size: clamp(2.2rem, 4.4vw, 3.2rem); font-weight: 800; letter-spacing: -0.03em; }
+.about-body .intro { margin-top: 18px; font-size: 1.18rem; line-height: 1.55; color: var(--ink); max-width: 46ch; }
+.about-body .more-text { margin-top: 12px; color: var(--muted); max-width: 56ch; }
+.does { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 12px; }
+.does li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; align-items: center; padding: 14px 16px; border-radius: 16px; background: var(--paper); }
+.does .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: color-mix(in srgb, var(--c) 14%, white); color: var(--c); }
+.does .ic svg { width: 20px; height: 20px; }
+.does strong { display: block; font-weight: 600; }
+.does span.t { display: block; color: var(--muted); font-size: 0.95rem; }
+.about-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
 
-.about-copy h2 { font-size: clamp(2.4rem, 5vw, 3.8rem); font-weight: 800; letter-spacing: -0.035em; line-height: 1; }
-.about-copy .intro { margin-top: 22px; font-size: 1.2rem; line-height: 1.55; color: var(--ink); max-width: 40ch; }
-.about-copy .more-text { margin-top: 14px; color: var(--muted); max-width: 56ch; }
-.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 32px 0 0; border-top: 1px solid var(--line); }
-.facts div { padding: 18px 18px 0 0; }
-.facts div + div { padding-left: 18px; border-left: 1px solid var(--line); }
-.facts dt { font-size: 0.85rem; color: var(--muted); }
-.facts dd { margin: 4px 0 0; font-weight: 600; line-height: 1.35; }
-
-.skills { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; margin-top: 112px; }
-.skills h3 { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 800; }
-.skills .hint { color: var(--muted); margin-top: 8px; max-width: 44ch; }
-.stage-list { list-style: none; margin: 28px 0 0; padding: 0; }
-.stage-row {
-  display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 4px 16px; align-items: baseline;
-  padding: 16px 18px; border-radius: 14px; cursor: default; outline: none;
-  transition: background-color .25s, transform .25s cubic-bezier(.2, .8, .2, 1);
+/* Toolkit: logo rows */
+.toolkit { margin-top: 104px; }
+.logo-rows { display: grid; gap: 16px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.logo-row { overflow: hidden; padding: 4px 0; }
+.logo-track { list-style: none; margin: 0; padding: 0; display: flex; width: max-content; }
+.logo-track li {
+  display: inline-flex; align-items: center; gap: 12px; margin-right: 14px;
+  padding: 12px 22px 12px 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line);
+  font: 600 1rem/1 var(--font-body); color: var(--ink); white-space: nowrap;
+  transition: border-color .2s, transform .2s, box-shadow .2s;
 }
-.stage-row i { width: 12px; height: 12px; border-radius: 4px; background: var(--c); transform: translateY(1px); }
-.stage-row strong { font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; }
-.stage-row span { grid-column: 2; color: var(--muted); font-size: 0.95rem; }
-.stage-row:hover, .stage-row:focus-visible, .stage-row.on { background: color-mix(in srgb, var(--c) 9%, white); transform: translateX(6px); }
-.stage-row:focus-visible { box-shadow: inset 0 0 0 2px var(--c); }
-
-.sphere { position: relative; width: min(100%, 500px); aspect-ratio: 1; margin: 0 auto; touch-action: pan-y; }
-.sphere::before { content: ""; position: absolute; inset: 12%; border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff, color-mix(in srgb, var(--model) 8%, var(--paper)) 70%); box-shadow: inset 0 -20px 60px rgba(23, 32, 51, .06); }
-.tag {
-  position: absolute; left: 50%; top: 50%; white-space: nowrap; will-change: transform, opacity;
-  padding: 7px 13px; border-radius: 999px; background: #fff; border: 1.5px solid color-mix(in srgb, var(--c) 45%, white);
-  color: color-mix(in srgb, var(--c) 82%, black); font: 600 0.92rem/1 var(--font-body);
-  box-shadow: 0 6px 16px -8px rgba(23, 32, 51, .35); transition: background-color .25s, color .25s, filter .25s;
-}
-.tag.hl { background: var(--c); color: #fff; border-color: var(--c); }
-.tag.dim { filter: grayscale(1); }
-.sphere.focus .tag.dim { opacity: .18 !important; }
-
+.logo-track li:hover { border-color: var(--ink-soft); transform: translateY(-3px); box-shadow: 0 12px 24px -16px rgba(23, 32, 51, .4); }
+.logo-track img { width: 30px; height: 30px; object-fit: contain; flex: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .chip .pulse::after { animation: pulse 1.8s ease-out infinite; }
+  .status .pulse::after { animation: pulse 1.8s ease-out infinite; }
   @keyframes pulse { to { transform: scale(2.6); opacity: 0; } }
+  .logo-track { animation: marquee var(--dur, 40s) linear infinite; }
+  .logo-row.reverse .logo-track { animation-direction: reverse; }
+  .logo-rows:hover .logo-track { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-rows { -webkit-mask-image: none; mask-image: none; }
+  .logo-track { flex-wrap: wrap; width: auto; row-gap: 12px; }
+  .logo-track li[aria-hidden] { display: none; }
 }
 
 /* Contact */
@@ -428,9 +417,9 @@ p { margin: 0; }
   .hero .wrap { grid-template-columns: 1fr; gap: 40px; }
   .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
   .lineage { --hx: 0deg !important; --hy: 0deg !important; }
-  .about-top, .skills { grid-template-columns: 1fr; gap: 40px; }
-  .skills { margin-top: 80px; }
-  .skills .sphere { order: -1; max-width: 420px; }
+  .about-card { grid-template-columns: 1fr; }
+  .about-photo { min-height: 0; aspect-ratio: 4 / 3; }
+  .about-body { padding: 40px 36px; }
   .contact .wrap { grid-template-columns: 1fr; gap: 40px; }
 }
 @media (max-width: 640px) {
@@ -445,12 +434,11 @@ p { margin: 0; }
   .marquee .card { width: 290px; margin-right: 18px; }
   .modal-body { padding: 22px 20px 24px; }
   .floor { height: 30%; }
-  .photo-card { width: min(100%, 270px); }
-  .photo-card .chip.c1 { left: -12px; }
-  .photo-card .chip.c2 { right: -10px; }
-  .facts { grid-template-columns: 1fr; }
-  .facts div, .facts div + div { padding: 14px 0; border-left: 0; border-bottom: 1px solid var(--line-soft); }
-  .tag { font-size: 0.8rem; padding: 6px 10px; }
+  .about-photo { aspect-ratio: 4 / 5; }
+  .about-body { padding: 30px 22px 28px; }
+  .toolkit { margin-top: 72px; }
+  .logo-track li { padding: 10px 16px 10px 12px; font-size: 0.92rem; }
+  .logo-track img { width: 26px; height: 26px; }
   .result-count { margin-left: 0; width: 100%; }
   .contact-form { padding: 22px; }
   .mail-card .go { display: none; }
@@ -472,6 +460,8 @@ p { margin: 0; }
   <symbol id="i-plus" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8 3v10M3 8h10"/></symbol>
   <symbol id="i-pause" viewBox="0 0 12 12"><path fill="currentColor" d="M2 1h3v10H2zM7 1h3v10H7z"/></symbol>
   <symbol id="i-play" viewBox="0 0 12 12"><path fill="currentColor" d="M2 1l9 5-9 5z"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M2 5h5l3 5-3 5H2M10 10h8m-3-3 3 3-3 3"/></symbol>
+  <symbol id="i-table" viewBox="0 0 20 20"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M2.5 3.5h15v13h-15zM2.5 8h15M2.5 12.5h15M8 8v8.5"/></symbol>
   <symbol id="i-mail" viewBox="0 0 16 16"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M1.5 3.5h13v9h-13zM1.5 4l6.5 5 6.5-5"/></symbol>
 </svg>
 
@@ -632,36 +622,33 @@ p { margin: 0; }
 
   <section class="section about" id="about">
     <div class="wrap">
-      <div class="about-top">
-        <div class="photo-stage">
-          <div class="photo-card">
-            <span class="plate grid"></span>
-            <span class="plate p2"></span>
-            <span class="plate p1"></span>
-            <img src="images/profile.jpg" alt="Portrait of Nguyễn Trần Minh Huy">
-            <span class="chip c1"><span class="pulse"></span>Open to data roles</span>
-            <span class="chip c2">select * from huy;</span>
+      <article class="about-card" data-reveal>
+        <div class="about-photo">
+          <img src="images/profile.jpg" alt="Portrait of Nguyễn Trần Minh Huy">
+          <span class="status"><span class="pulse"></span>Open to data roles</span>
+        </div>
+        <div class="about-body">
+          <h2>About me</h2>
+          <p class="intro">I'm Huy, an analytics engineer. I build the layer between raw data and decisions.</p>
+          <p class="more-text">I care about the unglamorous parts that make data reliable — clear naming, tested transformations, documented logic — because that is what lets everyone downstream move fast.</p>
+          <ul class="does">
+            <li style="--c:var(--ingest)"><span class="ic"><svg aria-hidden="true"><use href="#i-flow"/></svg></span><div><strong>Build pipelines</strong><span class="t">Bring data in from files, APIs and databases, on schedule.</span></div></li>
+            <li style="--c:var(--model)"><span class="ic"><svg aria-hidden="true"><use href="#i-table"/></svg></span><div><strong>Model data</strong><span class="t">Clean, test and shape tables that people can trust.</span></div></li>
+            <li style="--c:var(--serve)"><span class="ic"><svg aria-hidden="true"><use href="#i-chart"/></svg></span><div><strong>Share insight</strong><span class="t">Analyses and dashboards that answer real business questions.</span></div></li>
+          </ul>
+          <div class="about-actions">
+            <a class="btn btn-solid" href="#contact">Get in touch</a>
+            <a class="btn btn-ghost" href="resume/My_CV.pdf" target="_blank" rel="noopener"><svg><use href="#i-download"/></svg>Download CV</a>
           </div>
         </div>
-        <div class="about-copy" data-reveal style="--i:1">
-          <h2>About me</h2>
-          <p class="intro">I build the layer between raw data and decisions: pipelines that bring data in, models people can trust, and dashboards that answer real questions.</p>
-          <p class="more-text">I care about the unglamorous parts that make data reliable — clear naming, tested transformations, documented logic — because that is what lets everyone downstream move fast.</p>
-          <dl class="facts">
-            <div><dt>Focus</dt><dd>Analytics engineering</dd></div>
-            <div><dt>Daily tools</dt><dd>SQL, Python, Tableau</dd></div>
-            <div><dt>Looking for</dt><dd>Analytics &amp; data roles</dd></div>
-          </dl>
-        </div>
-      </div>
+      </article>
 
-      <div class="skills">
-        <div data-reveal>
-          <h3>Toolkit</h3>
-          <p class="hint">The tools I use at each stage of the data flow. Point at a stage to light up its tools.</p>
-          <ul class="stage-list" id="stageList"></ul>
+      <div class="toolkit">
+        <div class="section-head" data-reveal>
+          <h2>Toolkit</h2>
+          <p>The tools I use to move, model and present data.</p>
         </div>
-        <div class="sphere" id="sphere" data-reveal style="--i:1" aria-hidden="true"></div>
+        <div class="logo-rows" id="logoRows" data-reveal style="--i:1"></div>
       </div>
     </div>
   </section>
@@ -942,77 +929,22 @@ p { margin: 0; }
   });
   $("q").addEventListener("input", (e) => { state.q = e.target.value; render(); });
 
-  // Toolkit: stage list + rotating 3D tag sphere
-  const STAGES = [
-    { key: "ingest",   name: "Ingest",   desc: "Getting data in, on schedule",     color: "var(--ingest)",  tools: ["Python", "PySpark", "Apache Airflow", "Kafka"] },
-    { key: "model",    name: "Model",    desc: "Clean, test and shape tables",     color: "var(--model)",   tools: ["SQL", "PostgreSQL", "MySQL", "BigQuery", "MongoDB", "Data modeling"] },
-    { key: "analyze",  name: "Analyze",  desc: "Answer questions with evidence",   color: "var(--analyze)", tools: ["Pandas", "NumPy", "Matplotlib", "Seaborn", "A/B testing", "Regression", "scikit-learn"] },
-    { key: "serve",    name: "Serve",    desc: "Put insight in front of people",   color: "var(--serve)",   tools: ["Tableau", "Power BI", "Dashboard design", "Reporting"] },
-    { key: "platform", name: "Platform", desc: "Where it all runs",                color: "var(--ink-soft)", tools: ["AWS", "GCP", "Azure", "Docker", "Kubernetes", "Terraform", "Git", "CI/CD"] }
+  // Toolkit: two rows of tool logos that drift in opposite directions
+  const TOOLS = [
+    [["Python", "python"], ["PostgreSQL", "postgresql"], ["MySQL", "mysql"], ["BigQuery", "bigquery"], ["MongoDB", "mongodb"],
+     ["dbt", "dbt"], ["Airflow", "airflow"], ["Apache Spark", "spark"], ["Kafka", "kafka"], ["Jupyter", "jupyter"]],
+    [["Pandas", "pandas"], ["NumPy", "numpy"], ["scikit-learn", "scikitlearn"], ["Matplotlib", "matplotlib"], ["Tableau", "tableau"],
+     ["Power BI", "powerbi"], ["Docker", "docker"], ["Kubernetes", "kubernetes"], ["Terraform", "terraform"], ["AWS", "aws"],
+     ["Google Cloud", "gcp"], ["Azure", "azure"], ["Git", "git"]]
   ];
-  $("stageList").innerHTML = STAGES.map((st) => `
-    <li class="stage-row" tabindex="0" data-stage="${st.key}" style="--c:${st.color}">
-      <i></i><strong>${st.name}</strong><span>${st.tools.join(", ")}</span>
-    </li>`).join("");
-
-  const sphere = $("sphere");
-  const tags = STAGES.flatMap((st) => st.tools.map((t) => {
-    const el = document.createElement("span");
-    el.className = "tag"; el.textContent = t; el.dataset.stage = st.key; el.style.setProperty("--c", st.color);
-    sphere.appendChild(el);
-    return { el };
-  }));
-  const n = tags.length;
-  tags.forEach((t, i) => {               // spread evenly on a sphere (Fibonacci lattice)
-    const phi = Math.acos(1 - (2 * (i + 0.5)) / n), theta = Math.PI * (1 + Math.sqrt(5)) * (i + 0.5);
-    t.x = Math.cos(theta) * Math.sin(phi); t.y = Math.sin(theta) * Math.sin(phi); t.z = Math.cos(phi);
-  });
-  let ax = 0.25, ay = 0.45, vx = 0.0016, vy = 0.0034, tvx = vx, tvy = vy, running = false, raf = 0;
-  function draw() {
-    const R = sphere.clientWidth * (sphere.clientWidth < 440 ? 0.33 : 0.4);
-    const cx = Math.cos(ax), sx = Math.sin(ax), cy = Math.cos(ay), sy = Math.sin(ay);
-    for (const t of tags) {
-      const x1 = t.x * cy + t.z * sy, z1 = -t.x * sy + t.z * cy;
-      const y2 = t.y * cx - z1 * sx, z2 = t.y * sx + z1 * cx;
-      const k = (z2 + 2.2) / 3.2;                           // 0.375 (back) … 1 (front)
-      t.el.style.transform = `translate(-50%, -50%) translate3d(${(x1 * R).toFixed(1)}px, ${(y2 * R).toFixed(1)}px, 0) scale(${(0.55 + 0.5 * k).toFixed(3)})`;
-      t.el.style.opacity = (0.25 + 0.75 * k).toFixed(2);
-      t.el.style.zIndex = Math.round(k * 100);
-    }
-  }
-  function loop() {
-    vx += (tvx - vx) * 0.05; vy += (tvy - vy) * 0.05;
-    ax += vx; ay += vy; draw();
-    raf = running ? requestAnimationFrame(loop) : 0;
-  }
-  draw();
-  if (!reduceMotion) {
-    new IntersectionObserver(([en]) => {
-      running = en.isIntersecting;
-      if (running && !raf) raf = requestAnimationFrame(loop);
-    }).observe(sphere);
-    sphere.addEventListener("pointermove", (e) => {
-      const r = sphere.getBoundingClientRect();
-      tvy = ((e.clientX - r.left) / r.width - 0.5) * 0.03;
-      tvx = -((e.clientY - r.top) / r.height - 0.5) * 0.03;
-    });
-    sphere.addEventListener("pointerleave", () => { tvx = 0.0016; tvy = 0.0034; });
-  }
-  function focusStage(key) {
-    sphere.classList.toggle("focus", !!key);
-    tags.forEach((t) => {
-      t.el.classList.toggle("hl", t.el.dataset.stage === key);
-      t.el.classList.toggle("dim", !!key && t.el.dataset.stage !== key);
-    });
-    document.querySelectorAll(".stage-row").forEach((r) => r.classList.toggle("on", r.dataset.stage === key));
-  }
-  document.querySelectorAll(".stage-row").forEach((row) => {
-    row.addEventListener("pointerenter", () => focusStage(row.dataset.stage));
-    row.addEventListener("focus", () => focusStage(row.dataset.stage));
-    row.addEventListener("click", () => focusStage(row.dataset.stage));
-    row.addEventListener("pointerleave", () => focusStage(null));
-    row.addEventListener("blur", () => focusStage(null));
-  });
+  const logoItem = ([name, file], hidden) =>
+    `<li${hidden ? ' aria-hidden="true"' : ""}><img src="images/tools/${file}.svg" alt="" width="30" height="30">${name}</li>`;
+  $("logoRows").innerHTML = TOOLS.map((row, i) => `
+    <div class="logo-row${i % 2 ? " reverse" : ""}">
+      <ul class="logo-track" aria-label="Tools">${row.map((t) => logoItem(t)).join("")}${row.map((t) => logoItem(t, true)).join("")}</ul>
+    </div>`).join("");
+  requestAnimationFrame(() => document.querySelectorAll(".logo-track").forEach((tr) =>
+    tr.style.setProperty("--dur", `${(tr.scrollWidth / 2 / 38).toFixed(1)}s`)));
 
   // Contact form → delivered to Gmail through FormSubmit (no backend needed)
   const form = $("contactForm"), status = $("formStatus");

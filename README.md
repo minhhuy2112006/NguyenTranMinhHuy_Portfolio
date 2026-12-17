@@ -21,3 +21,8 @@ Sample cards are only added in that mode.
 Messages from the contact form are sent to `CONTACT_EMAIL` (top of the `<script>` in `index.html`)
 through [FormSubmit](https://formsubmit.co). The first message triggers a one-time activation email
 from FormSubmit to that inbox — click **Activate Form** in it, and every later message is delivered.
+
+## Edit the toolkit
+
+The logo rows come from the `TOOLS` list in `index.html` (`[name, file]` pairs, two rows).
+Logos live in `images/tools/` as SVG files; add a new `.svg` there and reference its file name.
